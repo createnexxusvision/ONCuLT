@@ -1,12 +1,17 @@
 import { getDefaultConfig } from "@rainbow-me/rainbowkit"
-import { sepolia } from "wagmi/chains"
+import { http } from "viem"
+import { arcTestnet, baseSepolia } from "./chainConfig"
 
 export const config = getDefaultConfig({
-  appName: "OnCuLT (Testnet)",
+  appName: "OnCuLT",
   projectId: "YOUR_WALLETCONNECT_PROJECT_ID",
 
-  // 🚨 TESTNET ONLY
-  chains: [sepolia],
+  
+  chains: [baseSepolia, arcTestnet],
+  transports: {
+    [baseSepolia.id]: http(),
+    [arcTestnet.id]: http(arcTestnet.rpcUrls.default.http[0]),
+  },
 
   ssr: false,
 })
